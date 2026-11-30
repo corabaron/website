@@ -4,17 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resources & Materials · Cora Baron</title>
-<meta name="description" content="Sample syllabi for Research Methods and Close Relationships courses taught by Cora Baron.">
+<meta name="description" content="Sample syllabi for Research Methods and Close Relationships courses taught by Cora Baron, plus an interactive F-ratio explorer.">
 <link rel="canonical" href="https://www.corabaron.com/teaching/resources-and-materials/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Resources & Materials · Cora Baron">
-<meta property="og:description" content="Sample syllabi for Research Methods and Close Relationships courses taught by Cora Baron.">
+<meta property="og:description" content="Sample syllabi for Research Methods and Close Relationships courses taught by Cora Baron, plus an interactive F-ratio explorer.">
 <meta property="og:url" content="https://www.corabaron.com/teaching/resources-and-materials/">
 <meta property="og:image" content="https://www.corabaron.com/assets/img/portrait-1000.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<style>
+/* F-ratio explorer (scoped to .fx) */
+.fx{--fx-ink:#185079;--fx-soft:#4D6A80;--fx-card:#fff;--fx-pale:#BBD6E1;--fx-mid:#3885AB;--fx-navy:#185079;--fx-g1:#8FB5C9;--fx-g2:#3885AB;--fx-g3:#185079;--fx-sig:#D9822B;--fx-noise:#2E8B6E;--fx-line:#D9E4EA;margin-bottom:96px;font-size:16px;line-height:1.55}
+.fx *{box-sizing:border-box;min-width:0}
+.fx h2{margin-bottom:.3em}
+.fx-lede{color:var(--ink-2);max-width:70ch;margin:0 0 22px}
+.fx-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.fx-card{background:var(--fx-card);color:var(--fx-ink);border-radius:14px;padding:18px 20px;box-shadow:0 2px 14px rgba(24,80,121,.08);border:1px solid var(--line)}
+.fx-card h3{font:700 19px/1.2 var(--serif);margin:0 0 4px;letter-spacing:-.01em}
+.fx-sub{font-size:13px;color:var(--fx-soft);margin:0 0 8px}
+.fx-fig{position:relative;min-height:330px}.fx-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-fig.small{min-height:220px}
+.fx-ctrls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.fx label{display:block;font-weight:600;font-size:15px}
+.fx label small{display:block;font-weight:400;color:var(--fx-soft);font-size:13px}
+.fx input[type=range]{width:100%;height:44px;accent-color:var(--fx-mid)}
+.fx-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fx-presets button{font:600 15px var(--sans);min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--fx-mid);background:transparent;color:var(--fx-ink);cursor:pointer}
+.fx-presets button[aria-pressed=true]{background:var(--fx-mid);color:#fff}
+.fx button:focus-visible,.fx input:focus-visible{outline:3px solid var(--fx-sig);outline-offset:2px}
+.fx-ratio{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px;margin:6px 0 12px}
+.fx-bar{height:16px;border-radius:8px;background:var(--fx-line);overflow:hidden}.fx-bar i{display:block;height:100%;border-radius:8px;transition:width .25s}
+.fx-num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.fx-big{display:flex;gap:10px 34px;flex-wrap:wrap;align-items:baseline;margin:6px 0 4px}
+.fx-big>div{font:700 clamp(30px,4vw,42px)/1 var(--serif);white-space:nowrap}
+.fx-big span{font:600 13px var(--sans);color:var(--fx-soft);display:block;margin-top:4px}
+.fx-verdict{border-radius:12px;padding:10px 14px;font-weight:600;margin-top:10px;background:var(--fx-pale)}
+.fx-verdict.sig{background:var(--fx-navy);color:#fff}
+.fx-note{font-size:13px;color:var(--fx-soft);margin:14px 0 0}
+@media(max-width:820px){.fx-grid,.fx-ctrls{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fx-bar i{transition:none}}
+</style>
 
 </head>
 <body>
@@ -34,6 +66,39 @@
     <li><div><h2>Close Relationships</h2><p>PSY 149</p></div><a class="btn ghost" href="https://docs.google.com/document/d/1cxs26WP9qN11DexQddkjAFIlUMSLg9rW/edit?usp=sharing">Sample syllabus</a></li>
   </ul>
 </div>
+<section class="wrap fx" id="f-ratio-explorer" aria-labelledby="fx-title">
+  <h2 id="fx-title">The F-ratio explorer</h2>
+  <p class="fx-lede">Does the kind of support a friend gives change how motivated we feel to go after a goal? Move the sliders: <b>signal</b> pulls the three group means apart, <b>noise</b> spreads people out inside each group. Watch what happens to F and p.</p>
+  <div class="fx-grid">
+    <div class="fx-card">
+      <h3>Motivation to apply, by friend's reply</h3>
+      <p class="fx-sub">6 people per group · dashed line = grand mean · bars = group means</p>
+      <div class="fx-fig"><svg id="fx-dots" role="img" aria-label="Dot plot of motivation scores in three support conditions"></svg></div>
+      <div class="fx-ctrls">
+        <div><label for="fx-sig">Signal: distance between group means<small>How much does the type of support matter?</small></label>
+          <input id="fx-sig" type="range" min="0" max="2" step="any" value="1"></div>
+        <div><label for="fx-noi">Noise: spread within groups<small>How much do people in the same group differ?</small></label>
+          <input id="fx-noi" type="range" min="0.3" max="3.6" step="any" value="0.8944"></div>
+      </div>
+      <div class="fx-presets" role="group" aria-label="Presets">
+        <button type="button" data-p="A" aria-pressed="true">Study A</button>
+        <button type="button" data-p="B" aria-pressed="false">Study B</button>
+        <button type="button" data-p="0" aria-pressed="false">No effect</button>
+      </div>
+    </div>
+    <div class="fx-card">
+      <h3>Signal ÷ noise</h3>
+      <div class="fx-ratio">
+        <span>Between groups</span><div class="fx-bar"><i id="fx-bB" style="background:var(--fx-sig)"></i></div><span class="fx-num" id="fx-vB"></span>
+        <span>Within groups</span><div class="fx-bar"><i id="fx-bW" style="background:var(--fx-noise)"></i></div><span class="fx-num" id="fx-vW"></span>
+      </div>
+      <div class="fx-big"><div id="fx-F"></div><div id="fx-P"></div></div>
+      <div class="fx-fig small"><svg id="fx-dist" role="img" aria-label="F distribution when there is no effect, with our F marked"></svg></div>
+      <div class="fx-verdict" id="fx-verdict" aria-live="polite"></div>
+      <p class="fx-note">The curve shows the F values we'd expect if support type had no effect at all (df = 2, 15). The shaded area beyond our F is the p-value. Hypothetical data for teaching.</p>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -88,6 +153,82 @@ for(var i=0;i<n;i++){
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});
 document.addEventListener('error',function(e){if(e.target.tagName==='IMG')e.target.classList.add('missing');},true);
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var els=document.querySelectorAll('main .prose-block, main figure, .project, .refs, .trip header, .photo-grid, blockquote, .courses>div, .callout, .resource-list li, .intro-split');var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el,i){el.classList.add('reveal');if(el.classList.contains('ph'))el.style.transitionDelay=(i%5)*70+'ms';io.observe(el);});}})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById('fx-'+id);
+const root=document.getElementById('f-ratio-explorer');if(!root)return;
+const C=[-5/3,-2/3,7/3];
+const R=[[-3,3,-2,2,-3,3],[-3,4,-2,3,-4,2],[2,-4,2,1,-3,2]];
+const SSWraw=R.flat().reduce((a,b)=>a+b*b,0);
+const GM=17/3, n=6, k=3, d1=2, d2=15, crit=3.682;
+const labels=["Neutral","Source of strength","Relational catalyst"], cols=["var(--fx-g1)","var(--fx-g2)","var(--fx-g3)"];
+const sig=$('sig'), noi=$('noi');
+const presets={A:[1,Math.sqrt(0.8)],B:[1,Math.sqrt(140/15)],"0":[0,1.5]};
+const sf=F=>Math.pow(1+d1*F/d2,-d2/2), pdf=x=>Math.pow(1+d1*x/d2,-(d2/2+1));
+const fmtP=p=>p<.001?"p < .001":"p = "+p.toFixed(3).replace(/^0/,"");
+function state(){
+  const s=+sig.value, sd=+noi.value, scale=sd/Math.sqrt(SSWraw/(n*k-k));
+  const means=C.map(c=>GM+s*c);
+  const data=R.map((g,i)=>g.map(r=>means[i]+r*scale));
+  const MSB=n*means.reduce((a,m)=>a+(m-GM)**2,0)/(k-1), MSW=sd*sd;
+  const F=MSB/MSW, p=sf(F);
+  return {means,data,MSB,MSW,F,p};
+}
+const dots=$('dots'), dist=$('dist');
+function drawDots(st){
+  const W=dots.clientWidth,H=dots.clientHeight,l=W<520?30:44,r=10,t=10,b=W<520?40:34;
+  const lo=Math.min(0,...st.data.flat())-0.3, hi=Math.max(10,...st.data.flat())+0.3;
+  const y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo)), cw=(W-l-r)/3;
+  let h='';
+  for(let v=Math.ceil(lo/2)*2;v<=hi;v+=2){h+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--fx-line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--fx-soft)">${v}</text>`}
+  h+=`<line x1="${l}" x2="${W-r}" y1="${y(GM)}" y2="${y(GM)}" stroke="var(--fx-soft)" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  st.data.forEach((g,i)=>{
+    const cx=l+cw*(i+.5), m=st.means[i];
+    const order=g.map((v,j)=>[v,j]).sort((a,b)=>a[0]-b[0]);
+    order.forEach(([v],j)=>{const dx=((j%3)-1)*(W<520?13:18);h+=`<circle cx="${cx+dx}" cy="${y(v)}" r="${W<520?6:8}" fill="${cols[i]}" stroke="var(--fx-card)" stroke-width="1.5"/>`});
+    h+=`<line x1="${cx-cw*.3}" x2="${cx+cw*.3}" y1="${y(m)}" y2="${y(m)}" stroke="var(--fx-navy)" stroke-width="4" stroke-linecap="round"/>`;
+    h+=`<text x="${cx}" y="${H-b+18}" text-anchor="middle" font-size="${W<520?11:13}" font-weight="700" fill="var(--fx-ink)">${W<520?['Neutral','Strength','Catalyst'][i]:labels[i]}</text>`;
+    h+=`<text x="${cx}" y="${H-b+32}" text-anchor="middle" font-size="12" fill="var(--fx-soft)">M = ${m.toFixed(1)}</text>`;
+  });
+  dots.innerHTML=h;
+}
+function drawDist(st){
+  const W=dist.clientWidth,H=dist.clientHeight,l=8,r=10,t=14,b=26,xmax=8;
+  const x=v=>l+(W-l-r)*v/xmax, y=v=>t+(H-t-b)*(1-v);
+  let path=`M${x(0)},${y(0)}`,area='';
+  for(let i=0;i<=200;i++){const v=i/200*xmax;path+=` L${x(v)},${y(pdf(v))}`}
+  const fo=Math.min(st.F,xmax);
+  area=`M${x(fo)},${y(0)}`;for(let i=0;i<=80;i++){const v=fo+(xmax-fo)*i/80;area+=` L${x(v)},${y(pdf(v))}`}area+=` L${x(xmax)},${y(0)} Z`;
+  let h=`<path d="${path} L${x(xmax)},${y(0)} Z" fill="var(--fx-pale)" opacity=".55"/>`;
+  h+=`<path d="${area}" fill="var(--fx-noise)" opacity=".45"/><path d="${path}" fill="none" stroke="var(--fx-navy)" stroke-width="2.5"/>`;
+  h+=`<line x1="${x(crit)}" x2="${x(crit)}" y1="${y(0)}" y2="${t}" stroke="var(--fx-sig)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${x(crit)+4}" y="${t+10}" font-size="11" fill="var(--fx-sig)" font-weight="700">cutoff 3.68</text>`;
+  for(let v=0;v<=xmax;v+=2)h+=`<text x="${x(v)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--fx-soft)">${v}</text>`;
+  if(st.F<=xmax){h+=`<line x1="${x(st.F)}" x2="${x(st.F)}" y1="${y(0)}" y2="${y(.78)}" stroke="var(--fx-noise)" stroke-width="3"/><text x="${st.F>5?x(st.F)-6:x(st.F)+6}" y="${y(.72)}" font-size="13" font-weight="700" fill="var(--fx-noise)" text-anchor="${st.F>5?'end':'start'}">our F</text>`}
+  else{h+=`<text x="${W-r}" y="${y(.5)}" font-size="13" font-weight="700" fill="var(--fx-noise)" text-anchor="end">our F = ${st.F.toFixed(1)} ⟶ off the chart</text>`}
+  dist.innerHTML=h;
+}
+function render(){
+  const st=state();
+  const mx=Math.max(st.MSB,st.MSW,1);
+  $('bB').style.width=(100*st.MSB/Math.max(mx,40)).toFixed(1)+'%';
+  $('bW').style.width=(100*st.MSW/Math.max(mx,40)).toFixed(1)+'%';
+  $('vB').textContent=st.MSB.toFixed(2);
+  $('vW').textContent=st.MSW.toFixed(2);
+  $('F').innerHTML=`F = ${st.F.toFixed(2)}<span>F(2, 15)</span>`;
+  $('P').innerHTML=`${fmtP(st.p)}<span>chance of an F this big if H₀ were true</span>`;
+  const v=$('verdict'), s=st.p<.05;
+  v.className='fx-verdict'+(s?' sig':'');
+  v.textContent=s?'p < .05: reject H₀. The groups differ more than chance alone would predict.':'p ≥ .05: fail to reject H₀. These differences could plausibly be chance.';
+  drawDots(st);drawDist(st);
+}
+const btns=[...root.querySelectorAll('[data-p]')];
+function press(id){btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id))}
+btns.forEach(b=>b.addEventListener('click',()=>{const [s,n]=presets[b.dataset.p];sig.value=s;noi.value=n;press(b.dataset.p);render()}));
+[sig,noi].forEach(e=>e.addEventListener('input',()=>{press(null);render()}));
+if('ResizeObserver' in window){const ro=new ResizeObserver(render);ro.observe(dots);ro.observe(dist);}else addEventListener('resize',render);
+render();
+})();
 </script>
 
 </body>
